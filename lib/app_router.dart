@@ -16,7 +16,21 @@ final appRouter = GoRouter(
     GoRoute(path: '/', builder: (ctx, state) => const SplashPage()),
     GoRoute(path: '/login', builder: (ctx, state) => const LoginPage()),
     GoRoute(path: '/register', builder: (ctx, state) => const RegisterPage()),
-    GoRoute(path: '/home', builder: (ctx, state) => const HomePage()),
+
+    // ShellRoute for main pages to handle back navigation properly
+    ShellRoute(
+      builder: (context, state, child) {
+        return child; // you can wrap with Scaffold for bottom nav if needed
+      },
+      routes: [
+        GoRoute(path: '/home', builder: (ctx, state) => const HomePage()),
+        GoRoute(path: '/profile', builder: (ctx, state) => const ProfilePage()),
+        GoRoute(path: '/history', builder: (ctx, state) => const HistoryPage()),
+      ],
+    ),
+
+    GoRoute(path: '/scan', builder: (ctx, state) => const QrScanPage()),
+
     GoRoute(
       path: '/station/:id',
       builder: (ctx, state) {
@@ -24,6 +38,7 @@ final appRouter = GoRouter(
         return StationDetailPage(stationId: id);
       },
     ),
+
     GoRoute(
       path: '/booking/:id',
       builder: (ctx, state) {
@@ -31,7 +46,7 @@ final appRouter = GoRouter(
         return BookingPage(stationId: id);
       },
     ),
-    GoRoute(path: '/scan', builder: (ctx, state) => const QrScanPage()),
+
     GoRoute(
       path: '/session/:id',
       builder: (ctx, state) {
@@ -39,7 +54,5 @@ final appRouter = GoRouter(
         return ActiveSessionPage(sessionId: id);
       },
     ),
-    GoRoute(path: '/history', builder: (ctx, state) => const HistoryPage()),
-    GoRoute(path: '/profile', builder: (ctx, state) => const ProfilePage()),
   ],
 );

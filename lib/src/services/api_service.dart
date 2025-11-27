@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 
 class ApiService {
   static const String API_BASE_URL =
-      'https://your-ngrok-url.ngrok-free.app'; // << replace
+      'https://0b8de8af753c.ngrok-free.app/api'; // << replace
   final Dio dio;
 
   ApiService._internal()
