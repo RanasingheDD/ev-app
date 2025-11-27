@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myapp/app_router.dart';
 import 'package:myapp/src/services/hive_service.dart';
 
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await HiveService.init();
@@ -17,10 +16,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'EVHub',
       routerConfig: appRouter,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: Colors.green,
-      ),
+      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.green),
     );
   }
 }
