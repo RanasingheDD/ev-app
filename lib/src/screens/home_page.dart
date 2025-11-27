@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:myapp/src/screens/settings_page.dart';
 import 'package:myapp/src/screens/station_page.dart';
 import 'package:myapp/src/widgets/summery_card.dart';
-import '../providers/mock_provider.dart' hide stationsProvider;
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -18,9 +18,14 @@ class _HomePageState extends ConsumerState<HomePage> {
   // Pages for bottom nav
   static const List<Widget> _pages = <Widget>[
     _HomeTab(),
-    Center(child: Text("History", style: TextStyle(color: Colors.white, fontSize: 24))),
     StationsPage(),
-    Center(child: Text("Settings", style: TextStyle(color: Colors.white, fontSize: 24))),
+    Center(
+      child: Text(
+        "History",
+        style: TextStyle(color: Colors.white, fontSize: 24),
+      ),
+    ),
+    SettingsPage(),
   ];
 
   void _onItemTapped(int index) {
@@ -48,9 +53,18 @@ class _HomePageState extends ConsumerState<HomePage> {
           type: BottomNavigationBarType.fixed,
           items: const [
             BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-            BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
-            BottomNavigationBarItem(icon: Icon(Icons.ev_station), label: 'Stations'),
-            BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Settings'),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.ev_station),
+              label: 'Stations',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.history),
+              label: 'History',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.settings),
+              label: 'Settings',
+            ),
           ],
         ),
         floatingActionButton: FloatingActionButton(
@@ -67,7 +81,7 @@ class _HomePageState extends ConsumerState<HomePage> {
 }
 
 class _HomeTab extends ConsumerWidget {
-  const _HomeTab({super.key});
+  const _HomeTab();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -82,20 +96,33 @@ class _HomeTab extends ConsumerWidget {
             const Text(
               "Welcome to EVHub ⚡",
               style: TextStyle(
-                  fontSize: 26,
-                  color: Color(0xFF34D399),
-                  fontWeight: FontWeight.bold),
+                fontSize: 26,
+                color: Color(0xFF34D399),
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 12),
 
             // Summary Cards
             Row(
               children: const [
-                SummaryCard(title: "Your EVs", value: "2", color: Color(0xFF22C55E)),
+                SummaryCard(
+                  title: "Your EVs",
+                  value: "2",
+                  color: Color(0xFF22C55E),
+                ),
                 SizedBox(width: 12),
-                SummaryCard(title: "Active Booking", value: "1", color: Color(0xFF22C55E)),
+                SummaryCard(
+                  title: "Active Booking",
+                  value: "1",
+                  color: Color(0xFF22C55E),
+                ),
                 SizedBox(width: 12),
-                SummaryCard(title: "Wallet", value: "Rs 1200", color: Color(0xFF22C55E)),
+                SummaryCard(
+                  title: "Wallet",
+                  value: "Rs 1200",
+                  color: Color(0xFF22C55E),
+                ),
               ],
             ),
             const SizedBox(height: 24),
@@ -103,9 +130,10 @@ class _HomeTab extends ConsumerWidget {
             const Text(
               "Charging Stations",
               style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white),
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
             const SizedBox(height: 8),
 
@@ -124,31 +152,42 @@ class _HomeTab extends ConsumerWidget {
                       ),
                       child: ListTile(
                         contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 10),
-                        leading: const Icon(Icons.ev_station,
-                            size: 32, color: Color(0xFF34D399)),
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
+                        leading: const Icon(
+                          Icons.ev_station,
+                          size: 32,
+                          color: Color(0xFF34D399),
+                        ),
                         title: Text(
                           s.name,
                           style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16),
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
                         ),
                         subtitle: Text(
                           s.address,
                           style: const TextStyle(color: Colors.grey),
                         ),
-                        trailing: const Icon(Icons.chevron_right,
-                            color: Colors.white),
+                        trailing: const Icon(
+                          Icons.chevron_right,
+                          color: Colors.white,
+                        ),
                         onTap: () => context.go('/station/${s.id}'),
                       ),
                     );
                   },
                 ),
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
-                error: (e, st) =>
-                    const Center(child: Text('Failed to load', style: TextStyle(color: Colors.white))),
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (e, st) => const Center(
+                  child: Text(
+                    'Failed to load',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
               ),
             ),
           ],
@@ -157,4 +196,3 @@ class _HomeTab extends ConsumerWidget {
     );
   }
 }
-

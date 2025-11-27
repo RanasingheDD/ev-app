@@ -16,7 +16,6 @@ class StationsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final stationsAsync = ref.watch(stationsProvider);
-
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -40,8 +39,10 @@ class StationsPage extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: ListTile(
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
                 leading: const Icon(
                   Icons.ev_station,
                   size: 32,
@@ -50,16 +51,16 @@ class StationsPage extends ConsumerWidget {
                 title: Text(
                   station.name,
                   style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16),
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
                 ),
                 subtitle: Text(
                   station.address,
                   style: const TextStyle(color: Colors.grey),
                 ),
-                trailing:
-                    const Icon(Icons.chevron_right, color: Colors.white),
+                trailing: const Icon(Icons.chevron_right, color: Colors.white),
                 onTap: () => context.go('/station/${station.id}'),
               ),
             );
@@ -67,10 +68,11 @@ class StationsPage extends ConsumerWidget {
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, st) => Center(
-            child: Text(
-          'Failed to load stations: $e',
-          style: const TextStyle(color: Colors.white),
-        )),
+          child: Text(
+            'Failed to load stations: $e',
+            style: const TextStyle(color: Colors.white),
+          ),
+        ),
       ),
     );
   }

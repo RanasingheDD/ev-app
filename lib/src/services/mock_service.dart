@@ -1,80 +1,106 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:myapp/src/services/api_service.dart';
-
 import '../models/station.dart';
 import '../models/booking.dart';
 import '../models/session.dart';
 
 class MockService {
- final Dio dio = ApiService.instance.dio;
+  final Dio dio = ApiService.instance.dio;
 
   /// Fetch all stations from API
   Future<List<Station>> fetchStations() async {
     try {
       final response = await dio.get('/ev_stations/all');
-      final List data = response.data;
-      print(response);
+      print(response.data);
+
+      final List data = response.data as List;
+
       return data.map((json) {
-        final chargers = (json['chargers'] as List).map((c) {
-          return Charger(
-            id: c['id'],
-            connector: c['connector'],
-            maxPowerKw: (c['maxPowerKw'] as num).toDouble(),
-            status: c['status'],
-          );
+        final chargers = (json['chargers'] as List? ?? []).map((c) {
+          if (c is String) {
+            // Handle list of strings
+            return Charger(connector: c);
+          } else if (c is Map<String, dynamic>) {
+            // Handle object
+            return Charger.fromJson(c);
+          } else {
+            return Charger(); // default fallback
+          }
         }).toList();
 
         return Station(
-          id: json['id'],
-          name: json['owner_name'],
-          lat: (json['lat'] as num).toDouble(),
-          lng: (json['lng'] as num).toDouble(),
-          address: json['address'],
+          id: json['id'] as String,
+          name: json['name'] ?? json['owner_name'] ?? '',
+          lat: (json['latitude'] ?? 0).toDouble(),
+          lng: (json['longitude'] ?? 0).toDouble(),
+          address: json['address'] ?? '',
           chargers: chargers,
+          mobile: json['mobile'].toString(),
+          ownerName: json['owner_name'] ?? '',
         );
       }).toList();
-    } catch (e) {
+    } catch (e, st) {
+      print('Error fetching stations: $e');
+      print(st);
       throw Exception('Failed to fetch stations: $e');
     }
   }
 
-  /// Get single station by ID (from API)
+  /// Get single station by ID
   Future<Station> getStation(String id) async {
     try {
-      final response = await dio.get('/stations/$id');
-      final json = response.data;
+      final response = await dio.get('/ev_stations/$id');
+      final json = response.data as Map<String, dynamic>;
 
-      final chargers = (json['chargers'] as List).map((c) {
-        return Charger(
-          id: c['id'],
-          connector: c['connector'],
-          maxPowerKw: (c['maxPowerKw'] as num).toDouble(),
-          status: c['status'],
+      final chargers = <Charger>[];
+      final cList = json['chargers'] as List? ?? [];
+
+      if (cList.length >= 3) {
+        chargers.add(
+          Charger(
+            id: DateTime.now().millisecondsSinceEpoch.toString(),
+            connector: cList[0],
+            maxPowerKw:
+                int.tryParse(cList[1].toString().replaceAll('kW', '')) ?? 7,
+            status: cList[2],
+          ),
         );
-      }).toList();
+      } else {
+        chargers.add(
+          Charger(
+            id: DateTime.now().millisecondsSinceEpoch.toString(),
+            connector: 'Type2',
+            maxPowerKw: 7,
+            status: 'available',
+          ),
+        );
+      }
 
       return Station(
-        id: json['id'],
-        name: json['name'],
-        lat: (json['lat'] as num).toDouble(),
-        lng: (json['lng'] as num).toDouble(),
-        address: json['address'],
+        id: json['id'] as String,
+        name: json['name'] ?? json['owner_name'] ?? '',
+        lat: (json['latitude'] ?? 0).toDouble(),
+        lng: (json['longitude'] ?? 0).toDouble(),
+        address: json['address'] ?? '',
         chargers: chargers,
+        mobile: json['mobile'].toString(),
+        ownerName: json['owner_name'] ?? '',
       );
     } catch (e) {
+      print('Error fetching station $id: $e');
       throw Exception('Failed to get station: $e');
     }
   }
 
-  /// Get a single station by ID
-  /*Future<Station> getStation(String id) async {
-    final all = await fetchStations();
-    return all.firstWhere((s) => s.id == id);
-  }*/
-
   /// Create a booking
-  Future<Booking> createBooking(String stationId, String chargerId, DateTime start, DateTime end) async {
+  Future<Booking> createBooking(
+    String stationId,
+    String chargerId,
+    DateTime start,
+    DateTime end,
+  ) async {
+    // Simulate API call
     await Future.delayed(const Duration(milliseconds: 400));
     return Booking(
       id: DateTime.now().millisecondsSinceEpoch.toString(),

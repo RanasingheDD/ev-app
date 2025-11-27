@@ -14,6 +14,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       title: 'EVHub',
       routerConfig: appRouter,
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.green),
